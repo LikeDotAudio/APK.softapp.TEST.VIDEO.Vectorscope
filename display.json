@@ -1,0 +1,10 @@
+{
+  "name": "Chroma Vectorscope",
+  "icon": "\ud83c\udfaf",
+  "group": "Test & Measurement",
+  "subGroup": "Video Scopes",
+  "description": "Polar vectorscope plotting chrominance (Cb / Cr) coordinates against 75% and 100% SMPTE color targets and I/Q axes.",
+  "app": "APK:Softapps/TEST/TEST.VIDEO.Vectorscope/index.html",
+  "topic": "APK.audio/Test/Vectorscope",
+  "autostart": false
+}
