@@ -44,3 +44,25 @@ No HTTP route, port, environment variable, storage key, `postMessage`, export, s
 ## External standards
 
 The code implements none. Names in `display.json` and the title are intent, not conformance.
+
+## Runtime behaviour
+
+| Rule | Value | Line |
+|---|---|---|
+| Canvas size | parent size times `devicePixelRatio`, not less than 200 x 150; again on window `resize` | `js/app.js:14-21` |
+| Loop | `requestAnimationFrame`; runs from page load, no click needed | `js/app.js:23-24`, `:163-166` |
+| Input of the drawing | the frame time only (`t = time * 0.002`); no signal | `js/app.js:53` |
+| Branch that runs | `kind = "vectorscope"`: polar (`js/app.js:73-105`) | `js/app.js:54-56` |
+| `#fps` | frames counted over each second or more; reads 60 until the first count | `js/app.js:26-30`, `index.html:122` |
+| `#status` | `INIT · STANDBY` until the first press of `#btnPlay` | `index.html:108`, `js/app.js:171` |
+| Keys, pointer on the canvas | none | |
+
+`package.json`: `test-video-vectorscope`, `type: module`, MIT, no dependencies.
+
+## Audit coverage
+
+Line-by-line audit, 2026-12-24.
+
+Files read: `index.html`, `js/app.js`, `display.json`, `package.json`, `test/smoke.test.mjs`, `README.md`. TEST.VIDEO.CieGamut was read in full. These files were compared with it line by line (`diff`), and every differing line was read (for `README.md`, the differing lines only).
+
+First-party files not read: none. The repository holds no vendored code. Other `Documentation/` pages are not part of this audit.
